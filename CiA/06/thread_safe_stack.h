@@ -7,19 +7,19 @@ struct empty_stack : std::exception {
 };
 
 template <typename T>
-class threadsafe_stack {
+class thread_safe_stack {
 private:
   std::stack<T> data;
   mutable std::mutex m;
 
 public:
-  threadsafe_stack() {}
-  threadsafe_stack(const threadsafe_stack &other) {
+  thread_safe_stack() {}
+  thread_safe_stack(const thread_safe_stack &other) {
     std::lock_guard<std::mutex> lock(other.m);
     data = other.data;
   }
 
-  threadsafe_stack &operator=(const threadsafe_stack &) = delete;
+  thread_safe_stack &operator=(const thread_safe_stack &) = delete;
 
   void push(T new_value) {
     std::lock_guard<std::mutex> lock(m);
